@@ -134,7 +134,7 @@ Write these lines in your reply or a `DIRECTION.md`, twelve to eighteen lines to
 2. Critique it as the design lead: What is the one idea, and does the first screen say it? Where does the eye land on each screen? What would a jury call generic, templated or generated? What would you cut? Then ask the ten critique questions in `references/expensive.md` (would it pass for a $500k site; one ease family; continuity; designed edges; motion fits the audience; which AI tell is on the page). Then watch your own build scroll from top to bottom: if everything simply appears, or arrives on one delay, the motion is not there yet. Write three to five findings, most important first.
 3. Fix them, cutting before adding. Repeat once if the first screen still doesn't land.
 4. Run `references/build-checklist.md` end to end: the universal checks, then the type's own checklist, and look for the tell of every entry in `bank/entries/banned.json` (tilted sticker tags, border-padded cards, the template skeleton...). Fix every miss before you call it done. Then report: type, goal, the signature moment, what you refused.
-5. **Final fix pass (mandatory):** run `references/final-qa.md` on the finished site: five widths, at rest and mid-handover, the overlap and alignment script, screenshots. Fix every overlap, collision, clipped line and misalignment at its cause, then run it again. The site is not done until it comes back clean.
+5. **Final fix pass (mandatory):** run `references/final-qa.md` on the finished site: five widths, at rest and mid-handover, the overlap and alignment script, the text padding script, screenshots. Fix every overlap, collision, badly padded box, clipped line and misalignment at its cause, then run it again. The site is not done until it comes back clean.
 6. Log the build in the bank so the next site moves away from it: `node bank/combine.mjs record --site "<name>" --genre <genre> --choices "<the line>" --signature <shape>`, adding `--root <project folder>`, and `--verdict kept` or `--verdict rejected` once the user has said.
 
 ## Never ship these (memorise them)
@@ -157,7 +157,7 @@ Always aim for: big display type in sentence case, light or heavy; pages that en
 ## References
 
 - `references/transitions.md`: section handovers, element motion, motion blur and the GSAP standard.
-- `references/final-qa.md`: the mandatory last pass that finds and fixes overlaps and misalignments.
+- `references/final-qa.md`: the mandatory last pass that finds and fixes overlaps, misalignments and bad text padding.
 - `references/expensive.md`: the $500k bar, the AI-slop motion tells, the audience-to-motion table and the critique questions.
 
 - `references/general.md`: the checkable rules for every site, a menu of moves that genres pick from, timing.

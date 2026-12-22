@@ -1,6 +1,6 @@
 # Final fix pass (mandatory, last step of every build)
 
-Finished sites often keep small bugs: text that overlaps an element, a near-miss alignment. A site is not done until this pass finds nothing.
+Finished sites often keep small bugs: text that overlaps an element, text that spills out of its box, a near-miss alignment. A site is not done until this pass finds nothing.
 
 ## 1. Check every screen at five widths, at rest and mid-motion
 
@@ -55,13 +55,80 @@ It can't see inside a full-screen canvas or behind it: if a 3D or canvas object 
 
 Some rows are meant: words that travel past the edge, a heading caught halfway through its entry (wait a second and run it again), objects thrown over a wordmark. Name each one you leave and why. Text that sits over an image or video on purpose (a hero headline over a film) is fine when the direction says so and the contrast holds; everything else gets fixed.
 
-## 3. Look at it, then fix
+## 3. Check the padding around text
+
+Run this at the same steps and widths. For every button, pill, tag, event block or panel on screen it measures the gap from the letters to all four edges, and returns text that pokes out of its box or is cut by it, text that sits too tight, and padding that is clearly uneven. It prints how many boxes it checked: 0 means nothing was measured, not that all is well. It can't read text inside inputs, SVG or canvas, so check those by eye.
+
+```js
+(() => {
+  const css = (el) => getComputedStyle(el), box = (el) => el.getBoundingClientRect(), out = [];
+  const name = (el) => el.tagName.toLowerCase() + (el.getAttribute("class") ? "." + el.getAttribute("class").trim().split(/\s+/)[0] : "");
+  const shown = (el) => { const r = box(el); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }); };
+  const clear = (c) => c === "transparent" || /[,/]\s*0(\.0\d*)?\)$/.test(c);
+  const behind = (el) => { for (let p = el.parentElement; p; p = p.parentElement) if (!clear(css(p).backgroundColor)) return css(p).backgroundColor; return "rgb(255, 255, 255)"; };
+  // a box the eye can see: its own fill, or a border on three sides or more
+  const isBox = (el) => {
+    const s = css(el), r = box(el);
+    if (s.display === "contents" || (s.display === "inline" && el.getClientRects().length > 1) || /text/.test(s.backgroundClip || s.webkitBackgroundClip)) return false;
+    if (r.width * r.height > innerWidth * innerHeight * 0.6) return false; // a section, not a box
+    const edges = ["Top", "Right", "Bottom", "Left"].filter((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== "none" && !clear(s[`border${k}Color`])).length;
+    return edges > 2 || s.backgroundImage !== "none" || (!clear(s.backgroundColor) && s.backgroundColor !== behind(el));
+  };
+  // measure the letters, not the line box: capital top to baseline for the gaps, real descenders for overflow
+  const pen = document.createElement("canvas").getContext("2d");
+  const letters = (node) => {
+    const el = node.parentElement, s = css(el), g = document.createRange(); g.selectNodeContents(node);
+    pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    const m = pen.measureText("H"), t = pen.measureText(node.textContent.trim()), full = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
+    return [...g.getClientRects()].filter((r) => r.width > 1).map((r) => { const k = r.height / full, base = r.top + m.fontBoundingBoxAscent * k; return { left: r.left, right: r.right, top: base - m.actualBoundingBoxAscent * k, bottom: base, low: base + Math.max(0, t.actualBoundingBoxDescent) * k, size: parseFloat(s.fontSize) * k }; });
+  };
+  const boxes = new Map(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode()); ) {
+    if (!n.textContent.trim() || n.parentElement.closest("script,style,noscript,svg,[aria-hidden=true]") || !shown(n.parentElement)) continue;
+    let b = n.parentElement; while (b && b !== document.body && !isBox(b)) b = b.parentElement;
+    if (!b || b === document.body) continue;
+    if (!boxes.has(b)) boxes.set(b, []);
+    boxes.get(b).push(...letters(n));
+  }
+  for (const [el, ink] of boxes) {
+    if (!ink.length) continue;
+    const r = box(el), say = el.innerText.trim().replace(/\s+/g, " ").slice(0, 40), size = Math.max(...ink.map((i) => i.size));
+    // icons and pictures inside count as content too, unless they fill the box
+    const media = [...el.querySelectorAll("img,svg,video,canvas,input")].filter(shown).map(box).filter((m) => m.width * m.height < r.width * r.height * 0.8), all = [...ink, ...media];
+    const gap = { top: Math.min(...all.map((i) => i.top)) - r.top, right: r.right - Math.max(...all.map((i) => i.right)), bottom: r.bottom - Math.max(...all.map((i) => i.bottom)), left: Math.min(...all.map((i) => i.left)) - r.left };
+    const low = r.bottom - Math.max(...ink.map((i) => i.low)), sides = Object.entries(gap).map(([k, v]) => `${k} ${Math.round(v)}`).join(", ");
+    const add = (what) => out.push([what, name(el), say, sides]);
+    const poke = ["top", "right", "left"].filter((k) => gap[k] < -1).concat(low < -1 ? ["bottom"] : []);
+    if (poke.length) { add(`text ${/hidden|clip/.test(css(el).overflowY + css(el).overflowX) ? "cut off by" : "pokes out of"} its box: ${poke.join(", ")}`); continue; }
+    const tight = ["top", "bottom"].filter((k) => gap[k] < Math.max(4, size * 0.25)).concat(["left", "right"].filter((k) => gap[k] < Math.max(6, size * 0.4)));
+    if (tight.length) { add(`too tight: ${tight.join(", ")}`); continue; }
+    const far = (a, b) => Math.abs(a - b) > Math.max(4, size * 0.25) && Math.max(a, b) > Math.min(a, b) * 1.5;
+    const tall = r.height - gap.top - gap.bottom, roomy = gap.bottom + gap.top > tall * 1.6 + size * 2; // a tall panel with text at one end is a layout, not padding
+    if (far(gap.top, gap.bottom) && !roomy) add("uneven top and bottom");
+    if (gap.right < gap.left && far(gap.left, gap.right)) add("less room on the right than the left");
+    else if (css(el).textAlign === "center" && far(gap.left, gap.right)) add("not centred");
+  }
+  console.log(`${boxes.size} boxes checked`); console.table(out);
+  return out;
+})();
+```
+
+How to fix each one:
+
+- **Pokes out or cut off:** the box has a fixed height that is smaller than its text. Use `min-height` with padding and let the text set the height. If the height carries meaning (a 30 minute slot in a calendar), make the content fit the smallest box: put the title and time on one line, drop the second line, or make the scale taller. Never hide it with `overflow: hidden`.
+- **Too tight:** add padding until the letters clear the edge by about half their font size or more at top and bottom, and about as much or more at the sides (buttons and pills usually take twice as much at the sides).
+- **Uneven top and bottom:** give both sides the same `padding-block` and remove what pushes the text: a leftover margin on the first or last line, a `line-height` taller than the box, a fixed height. For one line in a fixed-height box, use `display: flex; align-items: center`. If the font itself sits high or low, correct it by 1-2px and check again.
+- **Less room on the right, or not centred:** match `padding-inline` on both sides, and let long text wrap or the box grow.
+
+Then look at the boxes in a screenshot: text should look centred, or sit the same distance from the top and the left. Leave a row only when the direction asks for it, and say why.
+
+## 4. Look at it, then fix
 
 Screenshot each step and look for what a script misses: a heading touching the nav, a pinned section leaving a gap or a jump when it unpins, an element popping in late, a handover ending one frame off its final layout, a footer link under a fixed element, a caption under a moving object, uneven gaps between sections, a horizontal scrollbar at 390px.
 
-Fix each one at the cause (layout, `z-index`, the timeline's end state, `ScrollTrigger.refresh()` after fonts and images), not with a one-off nudge. Then run the whole pass again. Stop only when the script returns 0 unintended rows at every width and the screenshots are clean.
+Fix each one at the cause (layout, `z-index`, the timeline's end state, `ScrollTrigger.refresh()` after fonts and images), not with a one-off nudge. Then run the whole pass again. Stop only when both scripts return 0 unintended rows at every width and the screenshots are clean.
 
-## 4. Motion check in the same pass
+## 5. Motion check in the same pass
 
 - Every section has an element move (not only text) and every break has a handover (`transitions.md`).
 - Fast moves carry motion blur and it clears to 0 at rest.
