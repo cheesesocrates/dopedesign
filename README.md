@@ -22,7 +22,7 @@ More pairs, full size, at [dopedesign.vercel.app](https://dopedesign.vercel.app)
 
 ## What you get
 
-- **One idea, not a template.** Every site gets a moving moment that comes from the brand's own story. No hero, three cards, logo wall.
+- **One idea, not a template.** Every site gets a moving moment that comes from the brand's own story. Never the usual big headline, three cards and a logo wall.
 - **A different look each time.** It remembers what it built before and steers the next site away from it.
 - **A finished page.** It checks its own work on phone and desktop and fixes overlaps before it calls it done.
 
@@ -40,7 +40,7 @@ Or as a Claude Code plugin:
 /plugin install dopedesign --marketplace cheesesocrates/dopedesign
 ```
 
-It's written for Claude and made with Claude. It installs in the others too, but the results there are less tested.
+It's written for Claude and made with Claude. It installs in the others too, but no full site has been built there yet, so tell us how it goes.
 
 ## Use it
 
