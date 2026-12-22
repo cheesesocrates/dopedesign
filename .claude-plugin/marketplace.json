@@ -1,0 +1,14 @@
+{
+  "name": "dopedesign",
+  "description": "The dopedesign skill for Claude.",
+  "owner": {
+    "name": "cheesesocrates"
+  },
+  "plugins": [
+    {
+      "name": "dopedesign",
+      "source": "./",
+      "description": "A design skill for Claude. Type one line and get a whole website with its own idea, type and motion."
+    }
+  ]
+}
