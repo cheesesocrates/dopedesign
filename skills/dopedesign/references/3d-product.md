@@ -34,7 +34,7 @@ Read this when the product is a physical object people would want to turn over i
 - DPR cap 1.75 desktop, 1.5 phone, automatic drop to 1x when frames run past 22 ms.
 - No shadow maps: a painted radial shadow on a plane is softer and nearly free.
 - Load three.js with a dynamic `import()` after the page is idle, and keep anything the timeline needs (the state object) in a separate module, or the bundler pulls three.js into the main chunk.
-- Measure on real hardware. Headless Chromium has no GPU, so it rasterises WebGL on the CPU (SwiftShader) and reports 15-25 fps for a scene a laptop GPU draws at 60. Use it for layout screenshots; take frame numbers from a real browser (`?fps` meter, or Playwright driving the installed Edge or Chrome).
+- Measure on real hardware. Headless Chromium has no GPU, so it rasterises WebGL on the CPU (SwiftShader) and reports 15-25 fps for a scene a laptop GPU draws at 60. Use it for layout screenshots; take frame numbers from a real browser (the frame check in `final-qa.md`, run from its console or with Playwright driving the installed Edge or Chrome).
 - Measure the first scroll too, in a fresh browser profile: an average hides one-time stalls. Anything hidden at load (a smear copy, a later model) compiles its shader the first time it shows, so call `renderer.compileAsync(scene, camera)` once at load. If a stall has no script behind it, hide elements one at a time; on one build it was a two-layer `box-shadow` ring, and an `outline` drew the same ring without the stall.
 
 ## Fallbacks (all required)

@@ -64,6 +64,7 @@ Run all of section A, then the type's own checklist (at the end of its file in `
 
 ### Frame rate (when the brief asks for smooth, or the page has a canvas or scrubbed stage)
 - [ ] Measure it, don't assume it: record `requestAnimationFrame` gaps while scrolling the stage, idling on it, and using the controls. Report frames per second, the 95th-percentile frame time and the number of frames over 20ms.
+- [ ] The check stays outside the site (`final-qa.md`): no fps counter, stats panel or `?fps` switch in the page or its code. Put the numbers in your report.
 - [ ] Measure again with the CPU slowed 4x (Chrome DevTools, or CDP `Emulation.setCPUThrottlingRate`) at phone size.
 - [ ] Prefer a few transformed DOM elements over a canvas when the moment has under about ten objects; it is cheaper and crisper.
 - [ ] Canvas: cap the backing store at 2x (1.5x on big screens), run the draw loop only while the stage is on screen (IntersectionObserver), batch lines into one path, and lower the resolution to 1x automatically if frames keep running over 20ms. Rasterising a big high-DPI canvas costs far more than the JavaScript that draws it.

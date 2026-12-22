@@ -65,5 +65,34 @@ Fix each one at the cause (layout, `z-index`, the timeline's end state, `ScrollT
 
 - Every section has an element move (not only text) and every break has a handover (`transitions.md`).
 - Fast moves carry motion blur and it clears to 0 at rest.
-- No jank: 55-60fps on the heaviest handover (rule 11); no layout shift when a pin starts or ends.
+- No jank: 55-60fps on the heaviest handover (rule 11); no layout shift when a pin starts or ends. Measure it with the frame check below.
 - Reduced motion: the page still reads, nothing is stuck at opacity 0.
+
+### Frame check
+
+Run this on the finished page from the browser console, or through your browser tool's script runner. It scrolls from top to bottom and returns the numbers. Reload and scroll nothing first, so it catches one-time stalls. Use a real browser with a GPU (`3d-product.md`).
+
+**Visitors only ever see the site.** Never build a frame counter, stats panel or `?fps` switch into the page or its code. The check lives here, and its result goes in your report.
+
+```js
+await (async () => {
+  const gaps = [], end = () => document.documentElement.scrollHeight - innerHeight;
+  let last = performance.now(), y = 0;
+  scrollTo({ top: 0, behavior: "instant" });
+  await new Promise((done) => requestAnimationFrame(function step(now) {
+    const ms = now - last; last = now;
+    if (y > 0) gaps.push({ ms, screen: +(y / innerHeight).toFixed(1) });
+    y += Math.min(ms, 50) * innerHeight / 1200; // one screen every 1.2 seconds
+    scrollTo({ top: y, behavior: "instant" });
+    y < end() ? requestAnimationFrame(step) : done();
+  }));
+  const sorted = gaps.map((g) => g.ms).sort((a, b) => a - b);
+  return {
+    fps: Math.round(1000 * gaps.length / sorted.reduce((a, b) => a + b, 0)),
+    p95ms: +sorted[Math.floor(sorted.length * 0.95)].toFixed(1),
+    slow: gaps.filter((g) => g.ms > 20).map((g) => `${g.ms.toFixed(0)}ms at screen ${g.screen}`),
+  };
+})();
+```
+
+Target: 55 or more fps, and under 5% of frames over 20ms. `slow` says which screen to fix.
