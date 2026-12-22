@@ -35,6 +35,7 @@ Read this when the product is a physical object people would want to turn over i
 - No shadow maps: a painted radial shadow on a plane is softer and nearly free.
 - Load three.js with a dynamic `import()` after the page is idle, and keep anything the timeline needs (the state object) in a separate module, or the bundler pulls three.js into the main chunk.
 - Measure on real hardware. Headless Chromium has no GPU, so it rasterises WebGL on the CPU (SwiftShader) and reports 15-25 fps for a scene a laptop GPU draws at 60. Use it for layout screenshots; take frame numbers from a real browser (`?fps` meter, or Playwright driving the installed Edge or Chrome).
+- Measure the first scroll too, in a fresh browser profile: an average hides one-time stalls. Anything hidden at load (a smear copy, a later model) compiles its shader the first time it shows, so call `renderer.compileAsync(scene, camera)` once at load. If a stall has no script behind it, hide elements one at a time; on one build it was a two-layer `box-shadow` ring, and an `outline` drew the same ring without the stall.
 
 ## Fallbacks (all required)
 - **Poster first:** render the hero pose to a transparent webp with the scene itself (a `?render=hero` mode and a headless screenshot), sized and placed exactly where the canvas draws the model, then crossfade when the first frame is ready. About 50 KB.
