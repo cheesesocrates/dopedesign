@@ -23,6 +23,8 @@ Read this when the product is a physical object people would want to turn over i
 ## Motion (with GSAP, see motion-weight.md)
 - Tween a plain state object (rotation, zoom, per-part offsets, dusk) with one scrubbed, pinned timeline; the scene reads the state. Never tween three.js objects from many places.
 - Move the image, not the model, to shift composition: `camera.setViewOffset`. Fit the camera from a fixed world size so the framing is the same at every viewport.
+- GSAP adds a `_gsap` property to a plain object it tweens, so `JSON.stringify(state)` throws. To see if anything changed, compare the values you own, and keep rendering until lag, wobble or smear copies have settled.
+- The overlap script can't see inside a canvas. Check by eye that the object clears the text at every width, above all 768x1024: size it from the smaller of the height and a share of the width, and give upright tablets the phone layout.
 - Weight: parts lift a hair before leaving, travel on power3, land on `back.out(1.5)`, heaviest first on the way back.
 
 ## Performance budget

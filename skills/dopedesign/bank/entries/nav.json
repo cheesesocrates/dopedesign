@@ -51,7 +51,8 @@
         "agency-studio",
         "saas",
         "mobile-app",
-        "ai-product"
+        "ai-product",
+        "game-entertainment"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -110,7 +111,8 @@
         "web3-crypto",
         "portfolio",
         "editorial",
-        "agency-studio"
+        "agency-studio",
+        "ecommerce-d2c"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -129,7 +131,8 @@
         "fashion-beauty",
         "portfolio",
         "agency-studio",
-        "wellness"
+        "wellness",
+        "brand-identity"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -168,7 +171,10 @@
         "ai-product",
         "product-launch",
         "ecommerce-d2c",
-        "education-culture"
+        "education-culture",
+        "wellness",
+        "event",
+        "food-drink"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -190,7 +196,13 @@
         "fashion-beauty",
         "event",
         "ai-product",
-        "fintech"
+        "fintech",
+        "ecommerce-d2c",
+        "game-entertainment",
+        "brand-identity",
+        "web3-crypto",
+        "wellness",
+        "food-drink"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -235,7 +247,13 @@
         "fashion-beauty",
         "food-drink",
         "ai-product",
-        "mobile-app"
+        "mobile-app",
+        "ecommerce-d2c",
+        "game-entertainment",
+        "brand-identity",
+        "web3-crypto",
+        "wellness",
+        "event"
       ],
       "pairs": [
         "pattern.menu-morph"
@@ -260,7 +278,10 @@
         "brand-identity",
         "ai-product",
         "mobile-app",
-        "fintech"
+        "fintech",
+        "ecommerce-d2c",
+        "game-entertainment",
+        "food-drink"
       ],
       "confidence": "provisional",
       "status": "active"

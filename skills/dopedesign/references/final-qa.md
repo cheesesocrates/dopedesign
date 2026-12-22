@@ -8,43 +8,52 @@ Widths 1440, 1280, 1024, 768, 390. For each, scroll the whole page in steps of h
 
 ## 2. Run the overlap and alignment script in the page
 
-Paste into the browser console (or `page.evaluate` in a script) at each step. It lists text that collides with other visible elements, text cut by the viewport or its container, and siblings that are almost-but-not-quite aligned.
+Paste into the browser console (or `page.evaluate` in a script) at each step. It returns text that collides with other visible elements or other text, text cut by the viewport or its container, and stacked blocks whose left edges almost line up. Lines split into letters for animation count as one line when the parent has an `aria-label`.
+
+It can't see inside a full-screen canvas or behind it: if a 3D or canvas object shares the screen with text, check that pair in the screenshots.
 
 ```js
 (() => {
-  const vis = (el) => { const s = getComputedStyle(el); const r = el.getBoundingClientRect(); return s.visibility !== "hidden" && +s.opacity > 0.05 && r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight; };
-  const texts = [...document.querySelectorAll("h1,h2,h3,h4,p,li,a,button,span,label")].filter((el) => vis(el) && el.childElementCount === 0 && el.textContent.trim().length > 1);
-  const things = [...document.querySelectorAll("img,video,canvas,svg,picture,[class*=card],[class*=media],button,a")].filter(vis);
-  const hit = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
-  const area = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-  const out = [];
+  const css = (el) => getComputedStyle(el), box = (el) => el.getBoundingClientRect(), name = (el) => el.tagName.toLowerCase() + (el.getAttribute("class") ? "." + el.getAttribute("class").trim().split(/\s+/)[0] : "");
+  // on screen, painted, and not hidden inside a clipping parent
+  const inside = (r, el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (/hidden|clip/.test(css(p).overflowY)) { const q = box(p); if (r.bottom <= q.top || r.top >= q.bottom || r.right <= q.left || r.left >= q.right) return false; } return true; };
+  const painted = (el) => { const r = box(el); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && inside(r, el); };
+  const shown = (el) => painted(el) && (!split(el) || [...el.querySelectorAll("*")].some((c) => !c.childElementCount && painted(c)));
+  // letters and words split for animation count as the line they belong to
+  const words = (el) => (el.getAttribute("aria-label") || el.textContent).trim().replace(/\s+/g, " ").slice(0, 40);
+  const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
+  const split = (el) => el.childElementCount > 0 && el.hasAttribute("aria-label") && !el.matches("svg,a,button,nav,section,header,footer,main");
+  const texts = [...document.querySelectorAll("body *")].filter((el) => (own(el) || split(el)) && !el.closest("script,style,noscript,svg") && !el.parentElement.closest("[aria-hidden=true]") && shown(el));
+  // full-screen layers (a fixed canvas, a backdrop) are the stage, not a collision: check those by eye
+  const things = [...document.querySelectorAll("img,video,canvas,svg,button,a")].filter((el) => { const r = box(el); return shown(el) && !(r.width > innerWidth * 0.8 && r.height > innerHeight * 0.6); });
+  const cut = (el) => { for (let p = el.parentElement; p; p = p.parentElement) if (/hidden|clip|auto|scroll/.test(css(p).overflowX)) return true; return false; };
+  // the visible ink, not the block: a short line in a wide block doesn't reach its neighbour
+  const ink = (el) => { const g = document.createRange(); g.selectNodeContents(el); const c = /hidden|clip/.test(css(el).overflowY) ? box(el) : null;
+    return [...g.getClientRects()].map((r) => c ? new DOMRect(Math.max(r.left, c.left), Math.max(r.top, c.top), Math.max(0, Math.min(r.right, c.right) - Math.max(r.left, c.left)), Math.max(0, Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top))) : r).filter((r) => r.width > 2 && r.height > 2); };
+  const shared = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  const meet = (A, B, part) => A.some((a) => B.some((b) => shared(a, b) > part * Math.min(a.width * a.height, b.width * b.height)));
+  const out = [], inks = new Map(texts.map((t) => [t, ink(t)]));
   for (const t of texts) {
-    const r = t.getBoundingClientRect();
-    if (r.left < 0 || r.right > innerWidth + 1) out.push(["off-screen", t.textContent.trim().slice(0, 40)]);
-    if (t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).overflow !== "visible") out.push(["clipped", t.textContent.trim().slice(0, 40)]);
-    for (const o of things) {
-      if (o === t || o.contains(t) || t.contains(o)) continue;
-      const q = o.getBoundingClientRect();
-      if (hit(r, q) && area(r, q) > 0.08 * r.width * r.height) out.push(["text over element", t.textContent.trim().slice(0, 40), o.tagName + "." + String(o.className).slice(0, 30)]);
-    }
+    const R = inks.get(t);
+    if (R.some((r) => r.left < -1 || r.right > innerWidth + 1)) out.push([cut(t) ? "cut by the edge (fine if it travels)" : "off-screen", words(t), ""]);
+    if (t.scrollWidth > t.clientWidth + 1 && t.clientWidth && /hidden|clip/.test(css(t).overflowX)) out.push(["clipped", words(t), ""]);
+    for (const o of things) if (o !== t && !o.contains(t) && !t.contains(o) && meet(R, [box(o)], 0.08)) out.push(["text over element", words(t), name(o)]);
   }
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
-    const a = texts[i].getBoundingClientRect(), b = texts[j].getBoundingClientRect();
-    if (!texts[i].contains(texts[j]) && !texts[j].contains(texts[i]) && hit(a, b) && area(a, b) > 4) out.push(["text over text", texts[i].textContent.trim().slice(0, 30), texts[j].textContent.trim().slice(0, 30)]);
+    const a = texts[i], b = texts[j];
+    if (!a.contains(b) && !b.contains(a) && meet(inks.get(a), inks.get(b), 0.12)) out.push(["text over text", words(a), words(b)]);
   }
-  const kids = [...document.querySelectorAll("section *")].filter(vis);
-  for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
-    if (kids[i].parentElement !== kids[j].parentElement) continue;
-    const a = kids[i].getBoundingClientRect(), b = kids[j].getBoundingClientRect();
-    const dl = Math.abs(a.left - b.left), dt = Math.abs(a.top - b.top);
-    if ((dl > 0.5 && dl < 4) || (dt > 0.5 && dt < 4)) out.push(["near-miss alignment", String(kids[i].className).slice(0, 30), Math.round(dl) + "px / " + Math.round(dt) + "px"]);
+  // blocks stacked in one column whose left edges almost line up
+  for (const p of new Set(texts.map((t) => t.parentElement))) {
+    const kids = [...p.children].filter((el) => shown(el) && !/inline|contents/.test(css(el).display) && !/absolute|fixed/.test(css(el).position));
+    for (let i = 1; i < kids.length; i++) { const a = box(kids[i - 1]), b = box(kids[i]), d = Math.abs(a.left - b.left); if (b.top >= a.bottom - 1 && d > 0.5 && d < 6) out.push(["near-miss alignment", name(kids[i - 1]) + " / " + name(kids[i]), d.toFixed(1) + "px"]); }
   }
   console.table(out);
-  return out.length;
+  return out;
 })();
 ```
 
-Text that sits over an image or video on purpose (a hero headline over a film) is fine when the direction says so and the contrast holds; everything else gets fixed.
+Some rows are meant: words that travel past the edge, a heading caught halfway through its entry (wait a second and run it again), objects thrown over a wordmark. Name each one you leave and why. Text that sits over an image or video on purpose (a hero headline over a film) is fine when the direction says so and the contrast holds; everything else gets fixed.
 
 ## 3. Look at it, then fix
 

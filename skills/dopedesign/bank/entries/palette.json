@@ -53,7 +53,10 @@
         "product-launch",
         "mobile-app",
         "wellness",
-        "food-drink"
+        "food-drink",
+        "portfolio",
+        "ecommerce-d2c",
+        "editorial"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -104,7 +107,12 @@
         "saas",
         "fintech",
         "event",
-        "brand-identity"
+        "brand-identity",
+        "agency-studio",
+        "portfolio",
+        "ecommerce-d2c",
+        "education-culture",
+        "game-entertainment"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -130,7 +138,11 @@
         "fintech",
         "education-culture",
         "food-drink",
-        "wellness"
+        "wellness",
+        "ecommerce-d2c",
+        "brand-identity",
+        "editorial",
+        "fashion-beauty"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -156,7 +168,14 @@
         "fintech",
         "ai-product",
         "product-launch",
-        "mobile-app"
+        "mobile-app",
+        "agency-studio",
+        "portfolio",
+        "brand-identity",
+        "editorial",
+        "event",
+        "fashion-beauty",
+        "web3-crypto"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -182,7 +201,12 @@
         "mobile-app",
         "product-launch",
         "ecommerce-d2c",
-        "food-drink"
+        "food-drink",
+        "agency-studio",
+        "brand-identity",
+        "education-culture",
+        "event",
+        "game-entertainment"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -207,7 +231,11 @@
         "saas",
         "fintech",
         "ai-product",
-        "event"
+        "event",
+        "agency-studio",
+        "portfolio",
+        "fashion-beauty",
+        "web3-crypto"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -257,7 +285,9 @@
         "saas",
         "ai-product",
         "editorial",
-        "education-culture"
+        "education-culture",
+        "portfolio",
+        "web3-crypto"
       ],
       "confidence": "provisional",
       "status": "active"
@@ -337,7 +367,8 @@
         "saas",
         "fashion-beauty",
         "wellness",
-        "mobile-app"
+        "mobile-app",
+        "ecommerce-d2c"
       ],
       "confidence": "provisional",
       "status": "active"
