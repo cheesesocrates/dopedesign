@@ -80,7 +80,12 @@ While it works, your agent may look at a few live websites for reference, using 
 
 ## Sponsors
 
-**Become our first sponsor.** Your name and link go here and on [the website](https://dopedesign.vercel.app/#sponsor).
+<!-- One sponsor per line between these two marks, like: - [Name](https://their-site.com)
+     dopedesign.vercel.app reads this list, so the name shows there too within minutes. -->
+<!-- sponsors:start -->
+<!-- sponsors:end -->
+
+**Get your name here.** It goes on this page and on [the website](https://dopedesign.vercel.app/#sponsor), with your link.
 
 Email [ayanarsalan023@gmail.com](mailto:ayanarsalan023@gmail.com?subject=Sponsoring%20dopedesign) with your name, your link and what you make.
 
