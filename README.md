@@ -1,49 +1,97 @@
+[![I one-shotted this website with /dopedesign](media/preview.jpg)](https://dopedesign.vercel.app)
+
 # dopedesign
 
-A design skill for Claude. You type one line, you get the whole website.
-
-[![The dopedesign website](media/preview.jpg)](https://dopedesign.vercel.app)
-
-## Install
+**Better than every other design repo ever.** Type one line, get a whole website with its own idea, its own type and motion that only makes sense there.
 
 ```
 npx skills add cheesesocrates/dopedesign
 ```
 
-In Claude Code you can also add it as a plugin:
+[See it live](https://dopedesign.vercel.app) · [Install](#install) · [Use it](#use-it) · [How it works](#how-it-works) · [Sponsor](#sponsors)
+
+## Same prompt, with and without
+
+![The same site made twice, without the skill on the left and with dopedesign on the right](media/before-after.webp)
+
+Both made by Opus 5.5 on medium, from this prompt:
+
+> A website for an open-source command-line tool that turns a folder of Markdown into a docs site. As you scroll, the raw Markdown sheets slide into a browser window and render into the finished page.
+
+More pairs, full size, at [dopedesign.vercel.app](https://dopedesign.vercel.app).
+
+## What you get
+
+- **One idea, not a template.** Every site gets a moving moment that comes from the brand's own story. No hero, three cards, logo wall.
+- **A different look each time.** It remembers what it built before and steers the next site away from it.
+- **A finished page.** It checks its own work on phone and desktop and fixes overlaps before it calls it done.
+
+## Install
+
+One line, for Claude Code, Cursor, Codex and Gemini CLI:
+
+```
+npx skills add cheesesocrates/dopedesign
+```
+
+Or as a Claude Code plugin:
 
 ```
 /plugin install dopedesign --marketplace cheesesocrates/dopedesign
 ```
 
-Or copy `skills/dopedesign` into `~/.claude/skills/` and restart Claude.
+It's written for Claude and made with Claude. It installs in the others too, but the results there are less tested.
 
-## Use
+## Use it
+
+Say what the site is, who it's for, and the one thing visitors should do.
 
 ```
-/dopedesign Build a website for a ramen bar. It's for people who eat late. The one thing they should do is book a table.
-/dopedesign Build a portfolio for a wedding photographer. It's for couples who hate posing. The one thing they should do is ask about a date.
-/dopedesign Build a landing page for a running app. It's for people who have quit twice. The one thing they should do is start day one.
+/dopedesign Build a website for a ramen bar. It's for people who eat late. They should book a table.
 ```
 
-Say what the site is, who it's for and the one thing visitors should do. It picks the idea, the type and the motion, then builds the page. It has separate notes for 17 kinds of site, from portfolios and shops to SaaS, events and games.
+```
+/dopedesign Build a portfolio for a wedding photographer. It's for couples who hate posing. They should ask about a date.
+```
 
-See it with and without the skill at [dopedesign.vercel.app](https://dopedesign.vercel.app).
+```
+/dopedesign Build a landing page for a running app. It's for people who have quit twice. They should start day one.
+```
 
-## What it runs
+Your words always win. If you want a certain colour, font or mood, say so and it follows you.
 
-The skill is Markdown notes and one small Node script, `bank/combine.mjs`. The script picks the type, colour, layout and motion for each build. It reads the notes in this repo and the `design` notes of your earlier builds, so it doesn't repeat itself, and it saves each finished build's choices to a local file, `bank/history.jsonl`. The script sends nothing anywhere and needs no account or key.
+## How it works
 
-While it works, Claude may look at a few live websites in your genre for reference, using whatever browser or search you already gave it.
+1. **It works out what kind of site it is.** There are separate notes for [17 kinds](skills/dopedesign/references/genres), from portfolios and shops to SaaS, events and games.
+2. **It finds the one moment** people will remember, then writes a short direction before any code.
+3. **It picks the parts from a [design bank](skills/dopedesign/bank)** of navs, footers, layouts, palettes, type and motion, and skips what clashes or was just used.
+4. **It builds, then judges its own work** against [a list of things it must never ship](skills/dopedesign/SKILL.md#never-ship-these-memorise-them), like tilted stickers, boxed card grids and glowing blobs.
 
-It collects no data.
+<details>
+<summary>What it runs on your computer</summary>
 
-## Help
+<br>
 
-If `/dopedesign` doesn't show up, restart Claude. If it picks a look you don't want, say so in the brief: your words always win over the skill's defaults. For anything else, [open an issue](https://github.com/cheesesocrates/dopedesign/issues).
+Written notes and one small Node script, [`combine.mjs`](skills/dopedesign/bank/combine.mjs), which picks the parts. The script reads the notes in this repo and the design notes of your earlier builds, and saves each finished build's choices to a local file, `bank/history.jsonl`. It sends nothing anywhere and needs no account or key.
 
-## Sponsor
+While it works, your agent may look at a few live websites for reference, using whatever browser or search you already gave it.
 
-Email [ayanarsalan023@gmail.com](mailto:ayanarsalan023@gmail.com?subject=Sponsoring%20dopedesign) and your name goes on the site.
+</details>
 
-MIT licensed.
+## Sponsors
+
+**Become our first sponsor.** Your name and link go here and on [the website](https://dopedesign.vercel.app/#sponsor).
+
+Email [ayanarsalan023@gmail.com](mailto:ayanarsalan023@gmail.com?subject=Sponsoring%20dopedesign) with your name, your link and what you make.
+
+## Help out
+
+- **Star the repo** if it made you something good. That's how other people find it.
+- **Made a site with it?** [Show it in an issue](https://github.com/cheesesocrates/dopedesign/issues/new?title=Made%20with%20dopedesign).
+- **Something broke or looks generic?** [Open an issue](https://github.com/cheesesocrates/dopedesign/issues/new) with your prompt and a screenshot. Pull requests are welcome.
+
+If `/dopedesign` doesn't show up after installing, restart your agent.
+
+## License
+
+[MIT](LICENSE). Use it for anything, paid work included.
