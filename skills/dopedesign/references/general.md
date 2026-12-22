@@ -42,6 +42,7 @@ A rule here holds for every genre. If it only suits some sites, it is a move (ne
 | 29 | **GSAP drives the motion.** | All choreographed motion and animation uses GSAP (ScrollTrigger, Flip, SplitText, CustomEase...) with Lenis on its ticker, timelines with overlap, studio eases and durations (`transitions.md` section 5). No AOS, Framer Motion or hand-rolled rAF choreography; CSS only for hover micro-states. |
 | 30 | **Motion blur on fast moves.** | Objects moving fast blur along their path and sharpen at rest (velocity-driven SVG blur, ghost smear for the hero). Never on body text; off for reduced motion. |
 | 31 | **Nothing overlaps by accident.** | The final fix pass (`final-qa.md`) finds no text colliding with elements, no clipped or off-screen text and no near-miss alignment at five widths, at rest and mid-handover. |
+| 32 | **Text has even room in its box.** | In every button, pill, tag, event block and panel the text stays inside, clears every edge, and has matching space above and below. Boxes grow with their text; no fixed height smaller than the content. The padding check in `final-qa.md` measures it. |
 
 ## Moves (a menu; the genre file says which to pick)
 

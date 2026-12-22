@@ -11,6 +11,7 @@ Run all of section A, then the type's own checklist (at the end of its file in `
 - [ ] The display line is big and its weight is a clear choice, light or heavy, not a safe medium; sentence case unless the direction names the exception (rule 18).
 - [ ] Every section break has a scrubbed handover from `transitions.md` (three kinds at least), every section has an element move beyond its text, fast moves carry motion blur, and all of it runs on GSAP (rules 27-30).
 - [ ] `final-qa.md` came back clean at 1440, 1280, 1024, 768 and 390, at rest and mid-handover (rule 31).
+- [ ] The padding check in `final-qa.md` came back clean at the same widths: no text pokes out of its box, is cut by it, touches its edge or sits visibly off-centre (rule 32). Try the shortest box and the longest text.
 - [ ] The footer has an interaction: move the pointer over it and something answers (hover, cursor follow, drag, click toy), not just colour-changing links (rule 5).
 - [ ] The page ends on its footer and never loops back to the start (rule 24); the first screen says what the site is with few words (rule 25); the palette differs from the last builds (rule 26).
 - [ ] Page is 6+ screens of real content, about 150 to 600 words (rule 19), with at least one full-bleed photo or video of the real thing (rule 20).
@@ -64,6 +65,7 @@ Run all of section A, then the type's own checklist (at the end of its file in `
 
 ### Frame rate (when the brief asks for smooth, or the page has a canvas or scrubbed stage)
 - [ ] Measure it, don't assume it: record `requestAnimationFrame` gaps while scrolling the stage, idling on it, and using the controls. Report frames per second, the 95th-percentile frame time and the number of frames over 20ms.
+- [ ] The check stays outside the site (`final-qa.md`): no fps counter, stats panel or `?fps` switch in the page or its code. Put the numbers in your report.
 - [ ] Measure again with the CPU slowed 4x (Chrome DevTools, or CDP `Emulation.setCPUThrottlingRate`) at phone size.
 - [ ] Prefer a few transformed DOM elements over a canvas when the moment has under about ten objects; it is cheaper and crisper.
 - [ ] Canvas: cap the backing store at 2x (1.5x on big screens), run the draw loop only while the stage is on screen (IntersectionObserver), batch lines into one path, and lower the resolution to 1x automatically if frames keep running over 20ms. Rasterising a big high-DPI canvas costs far more than the JavaScript that draws it.

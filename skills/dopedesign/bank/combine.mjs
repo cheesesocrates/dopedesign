@@ -54,7 +54,7 @@ function genres() {
 
 export function parseChoices(line) {
   const out = {};
-  const body = line.replace(/^.*?Choices:\s*/i, '');
+  const body = line.replace(/^.*?Choices[:*\s]*/i, '').replace(/`/g, '');
   for (const part of body.split(/·|\|/)) {
     const m = part.match(/^\s*([a-z]+)\s*=\s*([a-z0-9-]+)/i);
     if (m && LINE_KEYS[m[1].toLowerCase()]) out[LINE_KEYS[m[1].toLowerCase()]] = m[2].toLowerCase();
@@ -75,19 +75,23 @@ function findDirections(root, depth = 4, found = []) {
   return found;
 }
 
+const sameLine = (a, b) => [...CORE, ...SITE].every((s) => (a[s] || '') === (b[s] || ''));
+const projectLog = (root) => path.join(path.resolve(root), 'design', 'history.jsonl');
+
 function loadHistory(root) {
-  const file = path.join(BANK, 'history.jsonl');
-  const rows = fs.existsSync(file)
+  // the skill's own log, plus the project's (used when the skill folder is read-only)
+  const rows = [path.join(BANK, 'history.jsonl'), projectLog(root)].flatMap((file) => (fs.existsSync(file)
     ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
-    : [];
+    : []));
   const known = new Set(rows.map((r) => r.source && r.source.split(' ')[0]));
   for (const p of findDirections(path.resolve(root))) {
     const rel = path.relative(path.resolve(root), p).split(path.sep).join('/');
     if ([...known].some((k) => k && (rel.endsWith(k) || k.endsWith(rel)))) continue;
-    const line = fs.readFileSync(p, 'utf8').split('\n').find((l) => /^\s*(\*\*)?Choices:?(\*\*)?/i.test(l) && l.includes('='));
+    const line = fs.readFileSync(p, 'utf8').split('\n').find((l) => /^\s*(?:\d+[.)]\s*|[-*]\s+)?(?:\*\*)?Choices\b/i.test(l) && l.includes('='));
     if (!line) continue;
     const choices = parseChoices(line);
     if (Object.keys(choices).length < 3) continue;
+    if (rows.some((r) => sameLine(r.choices, choices))) continue; // already logged with `record`
     rows.push({ site: path.basename(path.dirname(p)), date: fs.statSync(p).mtime.toISOString().slice(0, 10), source: rel, choices });
   }
   rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
@@ -353,6 +357,11 @@ function validate(bank) {
   }
   for (const s of CORE) if ((bank.bySlot[s] || []).filter((e) => e.status === 'active').length < 3) errors.push(`core slot ${s} needs 3+ active entries`);
   for (const s of SITE) if ((bank.bySlot[s] || []).filter((e) => e.status === 'active' && !e.opt_in && !e.rare).length < 4) errors.push(`site slot ${s} needs 4+ everyday entries (not rare, not opt-in) so it can vary`);
+  // a genre with one or two everyday picks gives every site in it the same look
+  for (const s of SITE) for (const genre of g) {
+    const n = (bank.bySlot[s] || []).filter((e) => e.status === 'active' && !e.opt_in && !e.rare && (e.fits || []).includes(genre)).length;
+    if (n < 3) warns.push(`${genre} has only ${n} everyday ${s} pick${n === 1 ? '' : 's'}; 3+ keeps its sites apart`);
+  }
   // calm genres must keep 4+ voices after loud ones are removed, or variety collapses
   for (const g2 of bank.slots.calm_genres?.list || []) {
     const n = bank.bySlot.voice.filter((e) => e.status === 'active' && !e.loud && (e.fits || []).includes(g2)).length;
@@ -431,7 +440,7 @@ function main() {
       ...missing.map((s) => `no ${s} in the line`),
       ...missingSite.map((s) => `no ${s} in the line (add "${s} = …" so the next site can move away from it)`),
       ...comboProblems(ids, bank.byId),
-      ...historyProblems(choices, history.filter((h) => h.site !== a.site)),
+      ...historyProblems(choices, history.filter((h) => h.site !== a.site && !sameLine(h.choices, choices))), // not against its own DIRECTION.md
     ];
     for (const id of ids) {
       const e = bank.byId.get(id);
@@ -449,7 +458,14 @@ function main() {
     const row = { site: a.site, date: new Date().toISOString().slice(0, 10), genre, source: a.source || 'recorded', choices };
     if (a.signature) row.signature = String(a.signature);
     if (a.verdict) row.verdict = String(a.verdict);
-    fs.appendFileSync(path.join(BANK, 'history.jsonl'), JSON.stringify(row) + '\n');
+    const line = JSON.stringify(row) + '\n';
+    try { fs.appendFileSync(path.join(BANK, 'history.jsonl'), line); } catch {
+      // a sandboxed agent can't write to its skill folder: keep the log in the project instead
+      const file = projectLog(root);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.appendFileSync(file, line);
+      console.log(`the skill folder is read-only, so this went to ${file}`);
+    }
     if (problems.length) console.log('recorded, with warnings:\n' + problems.map((p) => '- ' + p).join('\n'));
     else console.log('recorded');
     return;

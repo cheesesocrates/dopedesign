@@ -66,7 +66,7 @@ If Node is not available, do the same by hand: read the genre's `fits` in the en
 
 ## Parts of a site, and where each lives
 
-Every part of a page has a slot, so a direction can name a measured idea for each one (direction line 11, **Parts**):
+Every part of a page has a slot, so a direction can name a measured idea for each one (direction line 12, **Parts**):
 
 | Part | Slot(s) |
 |---|---|
@@ -94,4 +94,4 @@ Something that must never ship goes in `entries/banned.json` with a `detect` lin
 
 ## Where history lives
 
-`history.jsonl` sits in the installed skill folder, so reinstalling the skill clears it. Sites still count without it, as long as their `DIRECTION.md` with a `Choices:` line sits under the `--root` folder you pass to `pick`.
+`history.jsonl` sits in the installed skill folder, so reinstalling the skill clears it. If the agent can't write there (a sandbox), `record` writes to `design/history.jsonl` under `--root` instead, and `pick` reads both. Sites still count without either, as long as their `DIRECTION.md` with a `Choices:` line (numbered, bulleted or bold is fine) sits under the `--root` folder you pass to `pick`.

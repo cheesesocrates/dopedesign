@@ -1,6 +1,6 @@
 {
   "name": "dopedesign",
-  "description": "A design skill for Claude. Type one line and get a whole website with its own idea, type and motion.",
+  "description": "A design skill for coding agents. Type one line and get a whole website with its own idea, type and motion.",
   "version": "1.0.0",
   "author": { "name": "cheesesocrates" },
   "homepage": "https://dopedesign.vercel.app",

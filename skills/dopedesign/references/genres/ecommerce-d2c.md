@@ -4,6 +4,7 @@
 1. **Framed and overlaid, when you choose it.** A page frame is one option (`framed`), not every shop's: a black (or ink) frame around the viewport, sections as rounded colour fields (16-28px radius, no border, nothing boxed inside: rule 0a) sitting on it, the hero panel inset a few pixels as you scroll. The page feels like objects laid on a table.
 2. **Fun and reactive.** Buttons squash and spring, product images tilt toward the cursor a few degrees (the photo only, never a label; no tilted stickers or badges, rule 0b), a Lottie character reacts.
 3. **The range is a world.** If there are many products or drops, give each its own little page of equal weight and an index that is fun to scan (a numbered list of drops in big condensed caps, not mono) instead of a category grid.
+   **Only one product?** Skip the index. The product itself runs the whole page (`layout.pinned-stage`), and its colours are the range.
 4. **The packaging is the hero** (the label unbends into the page).
 5. One loud accent from the product, or a colour per product.
 

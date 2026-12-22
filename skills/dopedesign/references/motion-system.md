@@ -79,4 +79,4 @@ Read `motion-weight.md`: few bold objects, one focal point per beat, anticipatio
 - Animate `transform`, `opacity`, `clip-path` and `filter` on small elements only. Per-char blur is fine on one headline (15-40 spans), not on paragraphs.
 - Shaders render at half resolution (a canvas at 0.5x its CSS size) and pause out of view.
 - Use `gsap.quickTo` for pointer-driven values; one `pointermove` listener per page.
-- Measure with the `?fps` meter at 4x CPU slowdown: target 60 fps, under 5% of frames over 20ms.
+- Measure with the frame check in `final-qa.md` at 4x CPU slowdown: target 60 fps, under 5% of frames over 20ms.

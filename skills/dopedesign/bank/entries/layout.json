@@ -16,7 +16,12 @@
         "web3-crypto",
         "fintech",
         "ai-product",
-        "mobile-app"
+        "mobile-app",
+        "event",
+        "brand-identity",
+        "wellness",
+        "agency-studio",
+        "education-culture"
       ],
       "pairs": [
         "move.big-text-low-load"
@@ -38,7 +43,13 @@
         "mobile-app",
         "fintech",
         "product-launch",
-        "wellness"
+        "wellness",
+        "ecommerce-d2c",
+        "food-drink",
+        "game-entertainment",
+        "brand-identity",
+        "fashion-beauty",
+        "web3-crypto"
       ],
       "pairs": [
         "scroll.pinned-chapters"
@@ -49,7 +60,7 @@
     {
       "id": "layout.sub-sites",
       "name": "Sub-sites of equal weight",
-      "summary": "The home page is a list of drops or projects, and each one opens into its own small site with its own look, not a template product page.",
+      "summary": "The home page is a list of drops or projects, and each one opens into its own small site with its own look, not a template product page. Needs several of them: never for a one-product brand.",
       "how": "A numbered index in its own mono face (only where the mono is the brand's identity; elsewhere rule 14 holds), each item a different world. Build each sub-page from its own bank combination.",
       "tags": [
         "layout",
@@ -60,7 +71,8 @@
         "ecommerce-d2c",
         "agency-studio",
         "portfolio",
-        "fashion-beauty"
+        "fashion-beauty",
+        "event"
       ],
       "pairs": [
         "move.collection-world"
@@ -83,7 +95,8 @@
         "editorial",
         "fashion-beauty",
         "wellness",
-        "portfolio"
+        "portfolio",
+        "ecommerce-d2c"
       ],
       "pairs": [
         "hero.corner-anchored"
@@ -105,7 +118,10 @@
         "portfolio",
         "editorial",
         "education-culture",
-        "brand-identity"
+        "brand-identity",
+        "food-drink",
+        "game-entertainment",
+        "wellness"
       ],
       "pairs": [
         "move.one-character-story"
@@ -175,7 +191,14 @@
       "fits": [
         "saas",
         "product-launch",
-        "education-culture"
+        "education-culture",
+        "ecommerce-d2c",
+        "food-drink",
+        "event",
+        "brand-identity",
+        "wellness",
+        "game-entertainment",
+        "agency-studio"
       ],
       "pairs": [
         "frame.fields",
@@ -278,7 +301,8 @@
         "saas",
         "fintech",
         "ai-product",
-        "product-launch"
+        "product-launch",
+        "web3-crypto"
       ],
       "confidence": "provisional",
       "status": "active"

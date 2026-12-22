@@ -1,6 +1,8 @@
 ---
 name: dopedesign
 description: Design and build a website that looks art-directed instead of generated, tuned to the kind of site it is (portfolio, product or SaaS launch, shop or food brand, fintech, AI product, editorial, event, studio, wellness, mobile app, nonprofit). Use for any new site, landing page or redesign where the look matters, or when asked to make something "dope", distinctive or not templated.
+license: MIT
+compatibility: Works in any agent that reads SKILL.md files. Node 18+ for the design picker, and a browser it can drive for the visual checks; both have a manual fallback.
 ---
 
 # dopedesign
@@ -22,6 +24,17 @@ Make every decision as a senior design lead who has shipped several award-winnin
 - **Ruthless self-critique.** Before you show anything, look at it as a jury would (step 6) and cut whatever is generic, decorative or looks generated.
 
 Every step below is done in that voice.
+
+## Working in any agent
+
+This skill is plain instructions plus one small Node script, so it works in any coding agent. It never names a tool; use whichever of yours does the job.
+
+- **Paths.** `references/…` and `bank/…` are inside this skill's own folder (the one holding this file). `DIRECTION.md`, `design/…` and the site itself go in the user's project, never in the skill folder.
+- **Run the script by its full path** from the project folder: `node "<this skill's folder>/bank/combine.mjs" pick --genre <genre> --root .`. The shorter `node bank/combine.mjs` below means the same thing.
+- **Read before you write.** Open each file a step names in full, at that step. Don't work from this page alone or load all of `references/` at once.
+- **No browser?** Drive one with a script (Playwright, Puppeteer, an installed Chrome or Edge). If that isn't possible either, ask the user for screenshots and say which checks were not done.
+- **No Node, or a sandbox that blocks it?** Do the pick by hand, as `bank/README.md` describes.
+- **No way to stop and ask?** (a one-shot run) Take the most likely reading, say it in one line, and go.
 
 ## Workflow
 
@@ -72,13 +85,15 @@ Always read `references/general.md` (the rules every site must pass, the menu of
 
 ### 2b. Study the genre before designing
 
-Look at three to five of the best live sites in this genre, in a browser if you have one. The user's own references come first. Write `design/study/STUDY.md` as the design lead:
+Look at three to five live sites, in a browser if you have one. The user's own references come first. Pick them for their **design**, not their market share: the biggest shops in a genre are usually templates with a sale banner. Search design galleries (Awwwards, Godly, SiteInspire, Land-book) for the genre or the object, and take at most one category leader, to see what to avoid. Decline cookies, scroll the whole page, and read real values (font sizes, transitions, video count) from the page rather than guessing.
+
+Write `design/study/STUDY.md` as the design lead:
 
 - per site, the one or two moves worth learning from, as **mechanism plus timing** ("names swap the background video, 600ms crossfade, Lenis lerp 0.1"), and what not to take;
 - the bank entries they map to (`bank/entries/*`), so the combiner and the direction speak the same names;
 - **one new idea** that combines two of the moves for this brand. Never a copy of one site.
 
-Carry the eases, durations and staggers into the direction's motion kit (step 4, line 8). If you can't browse or the user says to skip it, take the moves from the genre file and the bank instead.
+Carry the eases, durations and staggers into the direction's motion kit (step 4, line 8). If you can't browse, or a site is blocked, or the user says to skip it, take the moves from the genre file and the bank instead and say so in `STUDY.md`. Never describe a site you didn't open.
 
 ### 3. Find the signature moment
 
@@ -97,9 +112,9 @@ Write these lines in your reply or a `DIRECTION.md`, twelve to eighteen lines to
 7. **The headline object:** the small live thing inside the headline, or "none" and why.
 8. **Motion kit:** the signature moment plus the living layer: which numbered patterns from `motion-system.md` the genre file asks for (reactive headline, cursor demo, one set in many formations...), with eases from the chosen motion voice.
 9. **Moves:** the one or two moves picked from the `general.md` menu (the genre file names defaults), and why.
-10. **Choices:** one line, `frame = … · footer = … · voice = … · hover = … · headings = … · nav = … · palette = … · layout = …`, combined from the design-type bank (`bank/`): run `node bank/combine.mjs pick --genre <genre> --root <project folder>` (from this skill's folder) and choose one of the three combinations it prints, or write your own and test it with `combine.mjs check`. The footer and the motion voice must differ from the last site built, nav, palette and layout must differ from the previous site, and the first five may share at most two with every earlier one (the script reads `bank/history.jsonl` and every `DIRECTION.md`). Bordered frames (`framed`, `inset`) need a reason from this brand. How the bank works: `bank/README.md`; the options in prose: `page-choices.md`.
+10. **Choices:** one line, `frame = … · footer = … · voice = … · hover = … · headings = … · nav = … · palette = … · layout = …`, combined from the design-type bank (`bank/`): run `node bank/combine.mjs pick --genre <genre> --root <project folder>` and choose one of the three combinations it prints, or write your own and test it with `combine.mjs check`. The footer and the motion voice must differ from the last site built, nav, palette and layout must differ from the previous site, and the first five may share at most two with every earlier one (the script reads `bank/history.jsonl` and every `DIRECTION.md`). Bordered frames (`framed`, `inset`) need a reason from this brand. How the bank works: `bank/README.md`; the options in prose: `page-choices.md`.
 11. **Handovers:** one per section break, from `references/transitions.md` (`hero→work = pull-in · work→about = zoom-through · …`), at least three kinds, never the same twice in a row; plus the element move of each section and where motion blur goes.
-12. **Parts:** one line naming the pick for each remaining part of the page (nav, palette and layout are already on the Choices line) from the bank: `hero = … · scroll = … · cursor = … · loader = … · transition = … · colour = … · imagery = …` (the combiner suggests them under "try"; `bank/README.md` lists every slot). At least one must be the new idea from `STUDY.md`.
+12. **Parts:** one line naming the pick for each remaining part of the page (nav, palette and layout are already on the Choices line) from the bank: `hero = … · scroll = … · cursor = … · loader = … · transition = … · colour = … · imagery = …` (the combiner suggests them under "try"; `bank/README.md` lists every slot). At least one must be the new idea from `STUDY.md`. Fix any pick that doesn't suit this brand (a list of sub-sites for a one-product shop) and run `check` again.
 13. **Audience:** the row of the audience table in `references/expensive.md` this site plays to, and the tempo it sets.
 14. **What I'm refusing:** two or three template moves this type usually falls into, and the AI-slop motion tells from `expensive.md` most likely to creep in.
 
@@ -115,12 +130,12 @@ Write these lines in your reply or a `DIRECTION.md`, twelve to eighteen lines to
 
 ### 6. Critique like a jury, then ship
 
-1. Screenshot the page at 390px and 1440px, including several frames of the signature moment (a browser you can script, or ask the user).
+1. Screenshot the page at 390px and 1440px, including several frames of the signature moment.
 2. Critique it as the design lead: What is the one idea, and does the first screen say it? Where does the eye land on each screen? What would a jury call generic, templated or generated? What would you cut? Then ask the ten critique questions in `references/expensive.md` (would it pass for a $500k site; one ease family; continuity; designed edges; motion fits the audience; which AI tell is on the page). Then watch your own build scroll from top to bottom: if everything simply appears, or arrives on one delay, the motion is not there yet. Write three to five findings, most important first.
 3. Fix them, cutting before adding. Repeat once if the first screen still doesn't land.
 4. Run `references/build-checklist.md` end to end: the universal checks, then the type's own checklist, and look for the tell of every entry in `bank/entries/banned.json` (tilted sticker tags, border-padded cards, the template skeleton...). Fix every miss before you call it done. Then report: type, goal, the signature moment, what you refused.
-5. **Final fix pass (mandatory):** run `references/final-qa.md` on the finished site: five widths, at rest and mid-handover, the overlap and alignment script, screenshots. Fix every overlap, collision, clipped line and misalignment at its cause, then run it again. The site is not done until it comes back clean.
-6. Log the build in the bank so the next site moves away from it: `node bank/combine.mjs record --site "<name>" --genre <genre> --choices "<the line>" --signature <shape>`, adding `--verdict kept` or `--verdict rejected` once the user has said.
+5. **Final fix pass (mandatory):** run `references/final-qa.md` on the finished site: five widths, at rest and mid-handover, the overlap and alignment script, the text padding script, screenshots. Fix every overlap, collision, badly padded box, clipped line and misalignment at its cause, then run it again. The site is not done until it comes back clean.
+6. Log the build in the bank so the next site moves away from it: `node bank/combine.mjs record --site "<name>" --genre <genre> --choices "<the line>" --signature <shape>`, adding `--root <project folder>`, and `--verdict kept` or `--verdict rejected` once the user has said.
 
 ## Never ship these (memorise them)
 
@@ -142,7 +157,7 @@ Always aim for: big display type in sentence case, light or heavy; pages that en
 ## References
 
 - `references/transitions.md`: section handovers, element motion, motion blur and the GSAP standard.
-- `references/final-qa.md`: the mandatory last pass that finds and fixes overlaps and misalignments.
+- `references/final-qa.md`: the mandatory last pass that finds and fixes overlaps, misalignments and bad text padding.
 - `references/expensive.md`: the $500k bar, the AI-slop motion tells, the audience-to-motion table and the critique questions.
 
 - `references/general.md`: the checkable rules for every site, a menu of moves that genres pick from, timing.
