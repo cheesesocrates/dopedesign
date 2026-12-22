@@ -87,7 +87,7 @@ While it works, your agent may look at a few live websites for reference, using 
 
 **Get your name here.** It goes on this page and on [the website](https://dopedesign.vercel.app/#sponsor), with your link.
 
-Email [ayanarsalan023@gmail.com](mailto:ayanarsalan023@gmail.com?subject=Sponsoring%20dopedesign) with your name, your link and what you make.
+Email [ayanarsalan023@gmail.com](mailto:ayanarsalan023@gmail.com?subject=Sponsoring%20dopedesign) with your name, your link and what you make. Or chip in on [Patreon](https://www.patreon.com/cw/Ayaonh).
 
 ## Help out
 
