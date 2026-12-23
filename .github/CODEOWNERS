@@ -1,0 +1,10 @@
+# Changes to these files need a review from the owner before they can merge.
+/skills/**/SKILL.md     @cheesesocrates
+/LICENSE                @cheesesocrates
+
+# What decides how the skill installs, and the one script it runs on people's computers.
+/.claude-plugin/        @cheesesocrates
+/skills/**/*.mjs        @cheesesocrates
+
+# The checks and this list.
+/.github/               @cheesesocrates

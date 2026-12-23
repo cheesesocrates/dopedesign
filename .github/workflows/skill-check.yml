@@ -1,0 +1,36 @@
+name: Skill check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  skill-check:
+    # Merging into main requires a check with this exact name. Rename it in the branch rules too.
+    name: Skill check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install the check's tools
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix .github/checks
+
+      - name: Frontmatter is valid and every linked file exists
+        run: node .github/checks/check-skill.mjs
+
+      - name: The design bank is valid
+        run: node skills/dopedesign/bank/combine.mjs validate
+
+      - name: The skill installs
+        run: bash .github/checks/check-install.sh

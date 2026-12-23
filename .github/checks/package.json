@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Tools for the Skill check workflow. Not part of the skill.",
+  "devDependencies": {
+    "skills": "1.12.2",
+    "yaml": "2.9.1"
+  }
+}
