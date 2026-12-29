@@ -4,6 +4,8 @@
 
 **Better than every other design repo ever.** Type one line, get a whole website with its own idea, its own type and motion that only makes sense there.
 
+It's a free web design skill for Claude Code. It also installs in Cursor, Codex and Gemini CLI.
+
 ```
 npx skills add cheesesocrates/dopedesign
 ```
@@ -92,7 +94,7 @@ Email [ayanarsalan023@gmail.com](mailto:ayanarsalan023@gmail.com?subject=Sponsor
 ## Help out
 
 - **Star the repo** if it made you something good. That's how other people find it.
-- **Made a site with it?** [Show it in an issue](https://github.com/cheesesocrates/dopedesign/issues/new?title=Made%20with%20dopedesign).
+- **Made a site with it?** [Show it in an issue](https://github.com/cheesesocrates/dopedesign/issues/new?template=made-with-dopedesign.md).
 - **Something broke or looks generic?** [Open an issue](https://github.com/cheesesocrates/dopedesign/issues/new) with your prompt and a screenshot. Pull requests are welcome.
 
 If `/dopedesign` doesn't show up after installing, restart your agent.
